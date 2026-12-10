@@ -1235,6 +1235,20 @@ def checklist(items):
     return '\n'.join(f'            <li><div><strong>{t}</strong><span>{d}</span></div></li>' for t, d in items)
 
 
+UNDER_FAQS = [
+    ("My insurer says I'm underinsured. What can I do?",
+     "<p>Don't accept it straight away. Ask the insurer to show how it has calculated the rebuild cost or contents value and the reduction. We can check the figures and the policy wording and challenge the decision where it's wrong.</p>"),
+    ("What is the average clause?",
+     "<p>An average condition lets an insurer reduce a claim in proportion to how far you're underinsured. Not every policy has one, and it has to be applied correctly. <a href=\"a-glossary.html\">See our claims glossary</a>.</p>"),
+    ("Can my insurer refuse my whole claim for underinsurance?",
+     "<p>In cases of serious underinsurance, an insurer may try to. Whether it's entitled to depends on the policy and the circumstances. Talk to us before you accept a refusal.</p>"),
+    ("Is the market value of my home the same as the rebuild cost?",
+     "<p>No. The rebuild cost is what it would cost to rebuild the property from scratch, which can be more or less than its market value. Your buildings cover should be based on the rebuild cost.</p>"),
+    ("Can you help if my claim has already been reduced?",
+     "<p>Yes. We regularly take on claims after an insurer has reduced or refused them. We'll give you an honest view of whether the decision can be challenged.</p>"),
+]
+
+
 ARTICLES = {
     "a-fire.html": ("advice/what-to-do-after-a-fire/", "fire", "What to do after a fire",
                     "A step-by-step checklist for the first hours and days after a fire, and the mistakes to avoid."),
@@ -1637,9 +1651,51 @@ def advice():
 {mistakes(check_cover)}
         </ul>
       </div>
+    </section>
+
+    <section class="section">
+      <div class="container split top">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Already been told you're underinsured?</span>
+            <h2>Don't accept the reduction without a fight</h2>
+          </div>
+          <div class="prose">
+            <p>If your insurer says you're underinsured, it may cut your settlement or even refuse the claim. But the figures behind that decision are often open to challenge, and it's very hard to do that on your own.</p>
+            <p>We check how the insurer has worked out the rebuild cost and the value of your contents, whether the policy actually allows it to apply average, and whether the reduction has been calculated correctly. Where it's wrong, we challenge it.</p>
+            <p>If a broker arranged your cover, it's also worth asking how your sum insured was set. We can help you look into that too.</p>
+          </div>
+        </div>
+        <aside class="card">
+          {ic("phone", "card-icon")}
+          <h3>Talk to us before you accept</h3>
+          <div class="prose">
+            <p>Your first consultation is free and we work on a no win, no fee basis, so we don't get paid until you do.</p>
+          </div>
+          <p style="margin-top: 16px;"><a class="btn btn-primary" href="{TEL}">{svg("phone")} Call {PHONE}</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container split top">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">FAQs</span>
+            <h2>Common questions</h2>
+          </div>
+          {arrow_link("faq.html", "See all FAQs")}
+        </div>
+        <div class="faq">
+{faq_items(UNDER_FAQS)}
+        </div>
+      </div>
     </section>""",
         ["a-vs.html", "a-questions.html", "a-glossary.html"],
-        image=("homes-terrace", "Victorian terraced houses on a street in Oxford"))
+        image=("homes-terrace", "Victorian terraced houses on a street in Oxford"),
+        extra_schema=[{"@context": "https://schema.org", "@type": "FAQPage",
+                       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer",
+                                       "text": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a)).strip()}} for q, a in UNDER_FAQS]}])
 
     # ------------------------------------------------------------------ glossary
     glossary = [
