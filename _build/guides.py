@@ -92,7 +92,7 @@ COST = {
     ],
     "fos_head": "Is it worth it?",
     "fos": [
-        "For a small, simple claim that your insurer is handling well, you may not need a loss assessor at all. We'll tell you if we think that's the case.",
+        "Whatever the size of your claim, we can help. Smaller claims are often the ones that get rushed, reduced or turned down, and our no win, no fee basis means there's no risk in asking.",
         "It's usually worth it when the damage is serious, the claim is complicated, you've been displaced from your home or business, or the insurer is disputing or reducing the claim. In those cases, people often don't know everything they can claim for.",
         "It also saves you time and stress. Managing a major claim can feel like a full-time job while you're trying to get back to normal.",
     ],

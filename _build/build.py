@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from services import SERVICE_PAGES, CARD, QUICK
 from guides import GUIDES
 from adjusters import ADJUSTER_GUIDES
+from sales_guides import SALES_GUIDES
+ADJUSTER_GUIDES = ADJUSTER_GUIDES + SALES_GUIDES
 from towns import TOWNS  # noqa: E402
 from regions import REGIONS, TEAM_LOCATIONS  # noqa: E402
 
@@ -386,6 +388,7 @@ FOOTER = f"""  <footer class="site-footer">
             <li><a href="surrey.html">Loss assessors in Surrey</a></li>
             <li><a href="london.html">Loss assessors in London</a></li>
             <li><a href="manchester.html">Loss assessors in Manchester</a></li>
+            <li><a href="a-help.html">Help with your claim</a></li>
             <li><a href="scotland.html">Loss assessors in Scotland</a></li>
             <li><a href="birmingham.html">Loss assessors in Birmingham</a></li>
             <li><a href="home-claims.html">Homeowners</a></li>
@@ -748,7 +751,7 @@ def home():
         <div class="hero-copy">
           <p class="pill"><span class="dot" aria-hidden="true"></span>Operating throughout the UK for over 40 years</p>
           <h1>Fire or flood damage? <span>Expert help with your insurance claim.</span></h1>
-          <p class="lead">We help homeowners, landlords and businesses recover from fire, flood and other damage. We manage your claim from start to finish, so you can focus on getting back to normal while we make sure you receive everything you're entitled to.</p>
+          <p class="lead">We're independent loss assessors, also known as insurance assessors or claims assessors. We help homeowners, landlords and businesses recover from fire, flood and other damage. We manage your claim from start to finish, so you can focus on getting back to normal while we make sure you receive everything you're entitled to.</p>
           <div class="hero-actions">
             <a href="contact.html" class="btn btn-primary">Start your claim {svg("arrow")}</a>
             <a href="{TEL}" class="btn btn-outline-light">Call {PHONE}</a>
@@ -956,8 +959,8 @@ def home():
         "openingHours": "Mo-Fr 09:00-17:00",
         "areaServed": "GB",
     }
-    page("index.html", "Loss Assessors Throughout the UK | Independent Claims Consultants",
-         "Independent loss assessors operating throughout the UK. Over 40 years helping homeowners, landlords and businesses with fire and flood insurance claims. No win, no fee.",
+    page("index.html", "Loss Assessors & Claims Assessors UK | Independent Claims Consultants",
+         "Independent loss assessors (insurance claims assessors) operating throughout the UK. Over 40 years helping homeowners, landlords and businesses with fire and flood insurance claims. No win, no fee.",
          main, css, schema)
 
 
