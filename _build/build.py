@@ -2108,6 +2108,21 @@ def service_page(s):
          crumb_parent=("claims.html", "Claims we handle"))
 
 
+def all_claims_block(place):
+    """Every claim type we handle, so local pages don't read as if we only do the local ones."""
+    tiles = "\n".join(
+        f'          <a class="tile" href="{k}">{ic(CARD[k][0])}<strong>{CARD[k][1]}</strong><span>{CARD[k][2]}</span></a>'
+        for k in CARD)
+    return f"""
+        <div class="section-head" style="margin-top: 56px;">
+          <h3>Plus every other kind of claim in {place}</h3>
+          <p>These are the claims we see most often locally, but we handle the full range of home, landlord and business insurance claims, wherever you are.</p>
+        </div>
+        <div class="grid-4">
+{tiles}
+        </div>"""
+
+
 # ---------------------------------------------------------------- Surrey (Southern office)
 
 SURREY_AREAS = [
@@ -2243,6 +2258,7 @@ def surrey():
         <div class="grid-3">
 {claims_html}
         </div>
+{all_claims_block("Surrey")}
       </div>
     </section>
 
@@ -2368,6 +2384,7 @@ def town_page(t):
         <div class="grid-2">
 {claims_html}
         </div>
+{all_claims_block(t["place"])}
       </div>
     </section>
 
@@ -2508,6 +2525,7 @@ def region_page(t):
         <div class="grid-2">
 {claims_html}
         </div>
+{all_claims_block(t["place"])}
       </div>
     </section>
 
@@ -2677,6 +2695,7 @@ def manchester():
         <div class="grid-3">
 {claims_html}
         </div>
+{all_claims_block("Manchester and Cheshire")}
       </div>
     </section>
 
