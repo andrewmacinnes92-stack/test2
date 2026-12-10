@@ -1843,6 +1843,16 @@
       if (v === 'granted') load();
       else if (was === 'granted') location.reload();
     });
+    // Count taps on phone numbers and email addresses as enquiries (only once analytics is accepted).
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!a || !loaded) return;
+      var href = a.getAttribute('href');
+      gtag('event', href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click', {
+        link_url: href.replace(/\?.*$/, ''),
+        transport_type: 'beacon'
+      });
+    });
     document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
       b.hidden = false;
       b.addEventListener('click', function () { box.hidden = false; box.querySelector('[data-consent="granted"]').focus(); });
