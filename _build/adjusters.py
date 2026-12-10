@@ -11,9 +11,9 @@ def _visit_steps(firm):
         (f"Read the appointment letter", f"Note the {firm} reference number, your adjuster's name and how to contact them. Quote the reference every time."),
         ("Make the property safe and record the damage", "Take photos and video of everything before it's cleared away, and keep damaged items until you're told they can go."),
         ("Prepare for the visit", "Have your policy, photos, receipts and a list of damaged items ready. Write down what happened while it's fresh."),
-        ("Don't agree a figure on the spot", "You don't have to accept a scope of works or a settlement at the first visit. Ask for it in writing."),
+        ("Don't agree a figure on the spot", "You don't have to accept a scope of works or a settlement. Ask for it in writing and get it checked before you sign anything."),
         ("Keep a record of every contact", "Note the date, who you spoke to and what was said, and follow up important calls by email."),
-        ("Get your own representation early", "A loss assessor works only for you and can deal with the adjuster on your behalf, ideally before the report goes to your insurer."),
+        ("Get a loss assessor before the report goes in", "The adjuster's report shapes what you're offered. Once it's with your insurer, it's much harder to change, so get someone on your side now."),
     ]
 
 
@@ -34,8 +34,8 @@ QUESTGATES = {
     "intro_head": "QuestGates works for your insurer",
     "intro": [
         "QuestGates is a firm of loss adjusters. It describes itself as the UK's largest owner-managed loss adjusting and claims solutions group, with its head office in Birmingham and adjusters across the UK and Ireland.",
-        "When an insurer appoints QuestGates, its job is to investigate the claim on the insurer's behalf: what caused the damage, whether it's covered by your policy, and what a fair settlement looks like from the insurer's point of view. It's normal practice and doesn't mean anything is wrong with your claim.",
-        "What it does mean is that the person assessing your claim is working for your insurer, not for you. That's where a loss assessor comes in.",
+        "When an insurer appoints QuestGates, the adjuster investigates the claim on the insurer's behalf: what caused the damage, whether it's covered by your policy, and how much the insurer should pay. They're instructed and paid by your insurer, and their report goes to your insurer.",
+        "So the person deciding what your claim is worth is working for the company that pays it. You're expected to prove everything you're claiming for, and nobody on that side is there to point out what you've missed. That's why you need a loss assessor."
     ],
     "reasons_head": "What to expect when QuestGates is appointed",
     "reasons": [
@@ -49,11 +49,12 @@ QUESTGATES = {
     "steps_head": "What to do when QuestGates contacts you",
     "steps_intro": "A little preparation makes a big difference to the outcome.",
     "steps": _visit_steps("QuestGates"),
-    "fos_head": "Why have your own loss assessor?",
+    "fos_head": "Why you need your own loss assessor",
     "fos": [
-        "Your insurer has a professional looking after its side of the claim. A loss assessor does the same job for you: we're appointed by you and work only in your interests.",
-        "We'll deal with the QuestGates adjuster for you, make sure every part of the damage and every cost is included, and negotiate the settlement. It's your right to appoint your own representation, and adjusters are used to working with loss assessors.",
-        "It pays to do it early. Once the adjuster's report has gone to your insurer, it can be harder to change the outcome.",
+        "Your insurer has a trained professional handling its side of the claim. Without your own, it's an expert against you. A loss assessor evens that up: we're appointed by you, paid by you and work only for you.",
+        "We know what policies really cover and where claims get reduced. We'll measure and price every part of the damage, include the costs people forget, like alternative accommodation, loss of rent or business interruption, and challenge anything we think is wrong.",
+        "We deal with the QuestGates adjuster for you, so you don't have to handle the calls, the paperwork or the negotiation. And it's your right: your insurer can't stop you appointing your own representation.",
+        "The sooner, the better. The adjuster's first report often sets the tone for the whole claim, and once it's with your insurer it's much harder to change.",
     ],
     "help_head": "Talk to a loss assessor",
     "help": [
@@ -88,8 +89,8 @@ SEDGWICK = {
     "intro_head": "Sedgwick works for your insurer",
     "intro": [
         "Sedgwick is a large international claims management business. In 2018 it bought the loss adjusting firm Cunningham Lindsey, and the combined business now operates under the Sedgwick name. So if you've been told Cunningham Lindsey is handling your claim, it's now Sedgwick.",
-        "When your insurer appoints Sedgwick, its loss adjusters investigate the claim for the insurer. They look at what happened, whether it's covered by your policy and what the insurer should pay. This is a normal part of the process for larger or more complex claims.",
-        "The key point is who they're working for. The adjuster reports to your insurer. If you want someone looking after your interests, you need your own representation.",
+        "When your insurer appoints Sedgwick, its loss adjusters investigate the claim for the insurer. They look at what happened, whether it's covered by your policy and what the insurer should pay.",
+        "The key point is who they work for. The adjuster is instructed and paid by your insurer and reports to your insurer. Nobody on that side of the table is there to make sure you get everything you're entitled to. That's our job.",
     ],
     "reasons_head": "What to expect when Sedgwick is appointed",
     "reasons": [
@@ -106,7 +107,8 @@ SEDGWICK = {
     "fos_head": "Using your own contractors and representation",
     "fos": [
         "You may be offered the insurer's own repair contractors. You can often choose your own instead, though the insurer may only pay what it would have cost them. Check your policy and ask before you decide.",
-        "A loss assessor can deal with Sedgwick on your behalf, make sure the full scope of the damage is included and negotiate the settlement. Appointing your own representation is your right and is common on larger claims.",
+        "Before you agree to anything, make sure the scope of works covers all the damage. Missed items are hard to add later.",
+        "A loss assessor deals with Sedgwick for you, builds the full claim, challenges anything we think is wrong and negotiates the settlement. Your insurer has an expert on its side. You should have one on yours.",
     ],
     "help_head": "Talk to a loss assessor",
     "help": [
@@ -142,7 +144,7 @@ CRAWFORD = {
     "intro": [
         "Crawford & Company is an international claims management business with a large UK operation. Its loss adjusters handle home and business property claims, including specialist areas such as subsidence.",
         "When your insurer appoints Crawford, the adjuster's job is to investigate the claim for the insurer. They establish the cause of the loss, check the policy cover and recommend what should be paid.",
-        "They're not there to advise you or to argue your case. If you want someone to do that, you can appoint a loss assessor.",
+        "They're instructed and paid by your insurer, and they're not there to advise you or argue your case. If you want someone fighting for the full amount you're owed, you need a loss assessor.",
     ],
     "reasons_head": "What to expect when Crawford is appointed",
     "reasons": [
@@ -159,7 +161,8 @@ CRAWFORD = {
     "fos_head": "Subsidence and longer claims",
     "fos": [
         "Some claims, particularly subsidence, can run for many months while the cause is investigated and the ground is monitored. It's easy to feel left in the dark.",
-        "A loss assessor can keep the claim moving, check that investigations and repairs are appropriate, and make sure the final settlement covers everything it should.",
+        "A loss assessor keeps the claim moving, checks that the investigations and repairs are right, and makes sure the final settlement covers everything it should, not just what's been offered.",
+        "Your insurer has an expert handling its side. Having your own means you're not negotiating alone against a professional.",
     ],
     "help_head": "Talk to a loss assessor",
     "help": [
@@ -195,7 +198,7 @@ DAVIES = {
     "intro": [
         "Davies is a professional services business that works for insurers, with a large claims operation in the UK and Ireland. Its property claims teams include loss adjusters who handle both home and business claims.",
         "When your insurer appoints Davies, its adjuster investigates the claim on the insurer's behalf: the cause of the loss, whether it's covered and what should be paid.",
-        "That's a normal part of the claims process. But it means the person assessing your claim isn't working for you.",
+        "The adjuster is instructed and paid by your insurer, and their recommendation goes to your insurer. In other words, the person assessing your claim isn't working for you. A loss assessor is.",
     ],
     "reasons_head": "What to expect when Davies is appointed",
     "reasons": [
@@ -212,7 +215,8 @@ DAVIES = {
     "fos_head": "Repairs or a cash settlement?",
     "fos": [
         "You may be offered repairs through the insurer's own contractors or a cash payment instead. A cash settlement is sometimes based on what the repairs would cost the insurer, which can be less than you'd pay yourself.",
-        "Before you choose, make sure the scope of works covers all the damage. A loss assessor can check the scope, negotiate the figure and help you decide which option is right for you.",
+        "Before you choose, make sure the scope of works covers all the damage and that the figure is enough to actually get the work done. Once you've accepted, it's very hard to go back.",
+        "A loss assessor checks the scope, prices it properly, negotiates the figure and helps you decide which option is right for you, working only in your interests.",
     ],
     "help_head": "Talk to a loss assessor",
     "help": [
@@ -247,8 +251,8 @@ VISITING = {
     "intro_head": "A loss adjuster works for your insurer",
     "intro": [
         "Insurers usually appoint a loss adjuster when a claim is large, complicated or disputed. The adjuster investigates the cause of the loss, checks whether it's covered by your policy and recommends to your insurer how much should be paid.",
-        "Loss adjusters are professionals and many are very fair. But they're appointed and paid by your insurer, and their report is written for your insurer. They aren't there to advise you or to make sure you claim for everything you're entitled to.",
-        "A loss assessor is the other side of the coin. We're appointed by you, we work only for you, and we deal with the loss adjuster on your behalf. We're loss assessors, not loss adjusters.",
+        "However helpful they seem, the adjuster is appointed and paid by your insurer, and their report is written for your insurer. They aren't there to advise you, to point out what you've missed, or to make sure you get everything you're entitled to. The onus is on you to prove your claim.",
+        "A loss assessor is on the other side of the table: yours. We're appointed by you, we work only for you, and we deal with the loss adjuster on your behalf. We're loss assessors, not loss adjusters.",
     ],
     "reasons_head": "Adjusting firms your insurer may send",
     "reasons": [
@@ -269,11 +273,12 @@ VISITING = {
         ("Answer honestly and don't guess", "If you don't know, say so and offer to find out. Read our guide to <a href=\"a-questions.html\">questions adjusters ask</a>."),
         ("Don't agree a settlement on the day", "Ask for the scope and any offer in writing, and take advice before you accept."),
     ],
-    "fos_head": "Should I appoint a loss assessor before the visit?",
+    "fos_head": "Why have a loss assessor there before the visit",
     "fos": [
-        "If the claim is large, complicated or your home or business is out of action, it's usually worth it. We can attend the visit, explain the full extent of the damage and make sure nothing is missed.",
-        "The adjuster's first report often shapes the whole claim. Once it's with your insurer, it can be harder to change, so the earlier you have someone on your side, the better.",
-        "For a small, straightforward claim that's going well, you may not need us. We'll tell you honestly if that's the case.",
+        "Your insurer has a trained expert on its side. Without your own, you're negotiating alone with someone who does this every day. We level the playing field.",
+        "We attend the visit, set out the full extent of the damage and make sure nothing is missed, including the costs people often don't know they can claim, like alternative accommodation, loss of rent, business interruption and professional fees.",
+        "The adjuster's first report often shapes the whole claim. Once it's with your insurer, it's much harder to change, so the earlier you have someone on your side, the better.",
+        "And you don't have to deal with any of it yourself. We handle the calls, the paperwork and the negotiation while you get back to normal.",
     ],
     "help_head": "Get your own expert on your side",
     "help": [
@@ -284,7 +289,7 @@ VISITING = {
         ("What does a loss adjuster do?",
          "<p>A loss adjuster investigates an insurance claim for the insurer. They establish the cause of the loss, check whether it's covered by the policy and recommend how much should be paid.</p>"),
         ("Is a loss adjuster on my side?",
-         "<p>A loss adjuster appointed by your insurer works for your insurer. They should be fair, but they don't represent you. A loss assessor is appointed by you and works only in your interests.</p>"),
+         "<p>No. A loss adjuster appointed by your insurer is instructed and paid by your insurer and reports to your insurer. They don't represent you. A loss assessor is appointed by you and works only in your interests.</p>"),
         ("What's the difference between a loss adjuster and a loss assessor?",
          "<p>An adjuster works for the insurer; an assessor works for you, the policyholder. <a href=\"a-vs.html\">Read the full comparison</a>.</p>"),
         ("Can I have a loss assessor at the loss adjuster's visit?",
