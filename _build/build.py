@@ -16,6 +16,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).parent))
 from services import SERVICE_PAGES, CARD, QUICK
 from guides import GUIDES
+from adjusters import ADJUSTER_GUIDES
 from towns import TOWNS  # noqa: E402
 
 HERE = Path(__file__).parent
@@ -1249,6 +1250,8 @@ ARTICLES = {
     "a-glossary.html": ("advice/insurance-claim-glossary/", "file", "Insurance claim glossary",
                         "Plain-English definitions of the terms you'll hear during a claim."),
 }
+for _g in ADJUSTER_GUIDES:
+    ARTICLES[_g["key"]] = (_g["route"], _g["icon"], _g["card"][0], _g["card"][1])
 ROUTES.update({k: v[0] for k, v in ARTICLES.items()})
 
 PUBLISHED = "2026-10-08"
@@ -1521,7 +1524,7 @@ def advice():
         </ul>
       </div>
     </section>""",
-        ["a-vs.html", "a-under.html", "a-fire.html"],
+        ["a-visiting.html", "a-vs.html", "a-fire.html"],
         image=("inspector", "An inspector in a hard hat checking a window"))
 
     # ------------------------------------------------------------------ adjuster vs assessor
@@ -1568,7 +1571,7 @@ def advice():
         </div>
       </div>
     </section>""",
-        ["a-questions.html", "a-under.html", "a-glossary.html"],
+        ["a-visiting.html", "a-questions.html", "a-glossary.html"],
         image=("adviser-woman", "A female adviser going through paperwork with clients at a table"),
         extra_schema=[{
             "@context": "https://schema.org", "@type": "FAQPage",
@@ -1672,7 +1675,7 @@ def advice():
 
 
 def more_guides():
-    for g in GUIDES:
+    for g in GUIDES + ADJUSTER_GUIDES:
         prose = lambda paras: "\n".join(f"            <p>{p}</p>" for p in paras)
         reasons = "\n".join(f"""          <article class="card">
             <h3>{t}</h3>
