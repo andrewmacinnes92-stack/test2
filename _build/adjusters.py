@@ -251,7 +251,7 @@ VISITING = {
     "intro_head": "A loss adjuster works for your insurer",
     "intro": [
         "Insurers usually appoint a loss adjuster when a claim is large, complicated or disputed. The adjuster investigates the cause of the loss, checks whether it's covered by your policy and recommends to your insurer how much should be paid.",
-        "However helpful they seem, the adjuster is appointed and paid by your insurer, and their report is written for your insurer. They aren't there to advise you, to point out what you've missed, or to make sure you get everything you're entitled to. The onus is on you to prove your claim.",
+        "The adjuster is appointed and paid by your insurer, and their report is written for your insurer. They aren't there to advise you, to point out what you've missed, or to make sure you get everything you're entitled to. The onus is on you to prove your claim.",
         "A loss assessor is on the other side of the table: yours. We're appointed by you, we work only for you, and we deal with the loss adjuster on your behalf. We're loss assessors, not loss adjusters.",
     ],
     "reasons_head": "Adjusting firms your insurer may send",
