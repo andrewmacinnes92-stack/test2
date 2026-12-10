@@ -572,3 +572,54 @@ REGIONS = [
 ]
 
 TEAM_LOCATIONS = _TEAM_LOCATIONS
+
+
+# We cover these areas from our offices; we don't claim a base in each one.
+_WORDING = [
+    ("Our team includes loss assessors in Scotland, so homeowners", "We cover the whole of Scotland, so homeowners"),
+    ("Our team includes loss assessors in Scotland, so we can inspect", "We cover the whole of Scotland, so we can inspect"),
+    ("Yes. Our team includes loss assessors in Scotland, and we cover the whole country, including",
+     "Yes. We cover the whole of Scotland, including"),
+    ("Yes. Our team includes loss assessors in Scotland and we cover the whole country, including the",
+     "Yes. We cover the whole of Scotland, including the"),
+    ("Our team includes loss assessors in Scotland who cover Glasgow and the whole of the west of Scotland.",
+     "We cover Glasgow and the whole of the west of Scotland, along with the rest of the UK."),
+    ("Do you have loss assessors in Glasgow?", "Do you cover Glasgow?"),
+    ("our Scotland team will handle your insurance claim", "we'll handle your insurance claim"),
+    ("our Scotland team makes sure", "we make sure"),
+    ("Our Scotland team covers", "We cover"),
+    ("Independent loss assessors with a team member in Suffolk, covering", "Independent loss assessors covering"),
+    ("Our team includes a loss assessor in Suffolk, so homeowners, landlords and businesses across the county have a local expert",
+     "We cover the whole of Suffolk, so homeowners, landlords and businesses across the county have an expert"),
+    ("Do you have a loss assessor in Suffolk?", "Do you cover the whole of Suffolk?"),
+    ("Yes. Our team includes a loss assessor in Suffolk, covering the whole county.",
+     "Yes. We cover the whole county, from Ipswich to the coast."),
+    ("our East Anglia loss assessor will handle", "we'll handle"),
+    ("Our East Anglia loss assessor covers", "We cover"),
+    ("Independent loss assessors with a team member in Birmingham, covering the West Midlands.",
+     "Independent loss assessors covering Birmingham and the West Midlands."),
+    ("Our team includes a loss assessor in Birmingham, so homes and businesses across the West Midlands",
+     "We cover Birmingham and the whole of the West Midlands, so homes and businesses across the region"),
+    ("Do you have a loss assessor in Birmingham?", "Do you cover Birmingham and the West Midlands?"),
+    ("Yes. Our team includes a loss assessor in Birmingham covering the West Midlands.",
+     "Yes. We cover Birmingham, the Black Country, Coventry and the whole of the West Midlands."),
+    ("Our Midlands team covers", "We cover"),
+    ("our northern team makes sure", "we make sure"),
+]
+
+
+def _fix(v):
+    if isinstance(v, str):
+        for a, b in _WORDING:
+            v = v.replace(a, b)
+        return v
+    if isinstance(v, list):
+        return [_fix(x) for x in v]
+    if isinstance(v, tuple):
+        return tuple(_fix(x) for x in v)
+    if isinstance(v, dict):
+        return {k: _fix(x) for k, x in v.items()}
+    return v
+
+
+REGIONS = [_fix(r) for r in REGIONS]

@@ -878,7 +878,7 @@ def home():
         <div class="section-head">
           <span class="eyebrow">Areas we cover</span>
           <h2>Local loss assessors, nationwide reach</h2>
-          <p>We're a nationwide firm. With offices in the South and the North West, and loss assessors in Scotland, Suffolk and Birmingham, we can visit you at your property wherever you are in the UK.</p>
+          <p>We're a nationwide firm. With offices in the South and the North West, we cover the whole country, from Cornwall to the Highlands, and can visit you at your property wherever you are in the UK.</p>
         </div>
         <div class="grid-2">
 {areas_html}
@@ -2519,7 +2519,7 @@ def region_page(t):
           <p>We work with homeowners, landlords and businesses throughout the area, including:</p>
         </div>
         <ul class="areas">{areas_html}</ul>
-        <p class="note">{svg("info")}<span>Our team includes loss assessors in {TEAM_LOCATIONS}, and we cover the whole of the UK. Wherever your property is, call us on <a href="{TEL}"><strong>{PHONE}</strong></a>.</span></p>{same_block}
+        <p class="note">{svg("info")}<span>With offices in Hale, Cheshire and Cobham, Surrey, we cover the whole of the UK. Wherever your property is, call us on <a href="{TEL}"><strong>{PHONE}</strong></a>.</span></p>{same_block}
         <h3 style="margin-top: 32px;">Other areas we cover</h3>
         <ul class="areas" style="margin-top: 16px;">{other_html}</ul>
       </div>

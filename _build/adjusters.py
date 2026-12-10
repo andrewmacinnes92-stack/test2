@@ -295,7 +295,7 @@ VISITING = {
         ("Can I have a loss assessor at the loss adjuster's visit?",
          "<p>Yes. If you appoint us before the visit, we can be there to deal with the adjuster and make sure your claim is presented in full.</p>"),
         ("Do you cover my area?",
-         "<p>Yes. We have loss assessors in the South of England, the North West, the Midlands, East Anglia and Scotland, and we cover the whole of the UK.</p>"),
+         "<p>Yes. With offices in Hale, Cheshire and Cobham, Surrey, we cover the whole of the UK, from Cornwall to the Highlands.</p>"),
     ],
     "related": ["a-vs.html", "a-questions.html", "a-cost.html"],
 }
