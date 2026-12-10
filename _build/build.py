@@ -18,6 +18,7 @@ from services import SERVICE_PAGES, CARD, QUICK
 from guides import GUIDES
 from adjusters import ADJUSTER_GUIDES
 from towns import TOWNS  # noqa: E402
+from regions import REGIONS, TEAM_LOCATIONS  # noqa: E402
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -385,6 +386,8 @@ FOOTER = f"""  <footer class="site-footer">
             <li><a href="surrey.html">Loss assessors in Surrey</a></li>
             <li><a href="london.html">Loss assessors in London</a></li>
             <li><a href="manchester.html">Loss assessors in Manchester</a></li>
+            <li><a href="scotland.html">Loss assessors in Scotland</a></li>
+            <li><a href="birmingham.html">Loss assessors in Birmingham</a></li>
             <li><a href="home-claims.html">Homeowners</a></li>
             <li><a href="commercial.html">Businesses</a></li>
             <li><a href="landlords.html">Landlords</a></li>
@@ -875,11 +878,12 @@ def home():
         <div class="section-head">
           <span class="eyebrow">Areas we cover</span>
           <h2>Local loss assessors, nationwide reach</h2>
-          <p>We're a nationwide firm. With offices in the South and the North West, we can visit you at your property wherever you are in the UK.</p>
+          <p>We're a nationwide firm. With offices in the South and the North West, we cover the whole country, from Cornwall to the Highlands, and can visit you at your property wherever you are in the UK.</p>
         </div>
         <div class="grid-2">
 {areas_html}
         </div>
+        <p class="small county-links" style="margin-top: 24px;"><strong>Also covering:</strong> {" · ".join(f'<a href="{r["key"]}">{r["place"]}</a>' for r in REGIONS)}</p>
       </div>
     </section>
 
@@ -2133,6 +2137,7 @@ TOWN_LINKS = {"Cobham": "elmbridge.html", "Esher": "elmbridge.html", "Weybridge"
               "Epsom": "epsom.html", "Leatherhead": "epsom.html", "Dorking": "epsom.html",
               "Kingston upon Thames": "london.html"}
 ROUTES.update({t["key"]: t["route"] for t in TOWNS})
+ROUTES.update({t["key"]: t["route"] for t in REGIONS})
 
 
 def south_team_html():
@@ -2444,6 +2449,128 @@ def town_page(t):
     ]
     page(t["key"], t["title"], t["desc"], main, schema=schema, crumb=f"Loss assessors in {t['place']}",
          crumb_parent=("surrey.html", "Loss assessors in Surrey") if in_surrey else None)
+
+
+# ---------------------------------------------------------------- regional pages (outside the South and the North West)
+
+def region_page(t):
+    claims_html = '\n'.join(f"""          <article class="card">
+            {ic(i, "card-icon")}
+            <h3>{h}</h3>
+            <p>{p}</p>
+            {arrow_link(href, "Find out more")}
+          </article>""" for i, h, p, href in t["claims"])
+    areas_html = ''.join(f'<li>{a}</li>' for a in t["areas"])
+    same = [o for o in REGIONS if o["group"] == t["group"] and o["key"] != t["key"]]
+    other = [o for o in REGIONS if o["group"] != t["group"]]
+    link = lambda o: f'<li><a href="{o["key"]}">{o["place"]}</a></li>'
+    same_html = "".join(link(o) for o in same)
+    other_html = "".join(link(o) for o in other) + '<li><a href="manchester.html">Manchester and Cheshire</a></li><li><a href="surrey.html">Surrey and the South of England</a></li>'
+    faqs = t["faqs"] + [faq_lookup(q) for q in ["My insurer is sending a loss adjuster. Why do I need you?",
+                                                 "When should I contact a loss assessor?", "How much do you charge?"]]
+    intro = "\n".join(f"            <p>{x}</p>" for x in t["intro"])
+    quick = f"""
+        <ul class="creds">
+          <li><strong>Covering {t["short"]}</strong><span>Loss assessors across the UK</span></li>
+          <li><strong>Over 40 years</strong><span>Members of the IPLA</span></li>
+          <li><strong>No win, no fee</strong><span>Free, no-obligation assessment</span></li>
+        </ul>"""
+    main = page_hero(f"Loss assessors · {t['group']}", t["h1"], t["lead"], quick, image=t["image"])
+    same_block = f"""
+        <h3 style="margin-top: 40px;">Also in {t["group"]}</h3>
+        <ul class="areas" style="margin-top: 16px;">{same_html}</ul>""" if same else ""
+    main += f"""
+
+    <section class="section">
+      <div class="container split top">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Independent and on your side</span>
+            <h2>A loss assessor on your side in {t["short"]}</h2>
+          </div>
+          <div class="prose">
+{intro}
+          </div>
+        </div>
+        {south_office_card()}
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="head-row">
+          <div class="section-head">
+            <span class="eyebrow">Claims we handle</span>
+            <h2>Common claims in {t["short"]}</h2>
+          </div>
+          {arrow_link("claims.html", "All claims we handle")}
+        </div>
+        <div class="grid-2">
+{claims_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Areas we cover</span>
+          <h2>Helping clients across {t["place"]}</h2>
+          <p>We work with homeowners, landlords and businesses throughout the area, including:</p>
+        </div>
+        <ul class="areas">{areas_html}</ul>
+        <p class="note">{svg("info")}<span>With offices in Hale, Cheshire and Cobham, Surrey, we cover the whole of the UK. Wherever your property is, call us on <a href="{TEL}"><strong>{PHONE}</strong></a>.</span></p>{same_block}
+        <h3 style="margin-top: 32px;">Other areas we cover</h3>
+        <ul class="areas" style="margin-top: 16px;">{other_html}</ul>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container split top">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">FAQs</span>
+            <h2>Questions from {t["short"]} clients</h2>
+          </div>
+          {arrow_link("faq.html", "See all FAQs")}
+        </div>
+        <div class="faq">
+{faq_items(faqs)}
+        </div>
+      </div>
+    </section>
+{cta(f"Talk to a loss assessor about your {t['short']} claim", "Get your first consultation free. No win, no fee.")}"""
+
+    schema = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": f"Loss assessors in {t['place']}",
+            "serviceType": "Loss assessing",
+            "url": SITE + "/" + t["route"],
+            "areaServed": [{"@type": "Place", "name": a} for a in t["areas"]],
+            "provider": {
+                "@type": "ProfessionalService",
+                "name": "Independent Claims Consultants",
+                "url": SITE + "/",
+                "telephone": "+44 161 904 7800",
+                "address": {"@type": "PostalAddress", "streetAddress": "Arco House, 86 Woburn Drive",
+                            "addressLocality": "Hale, Altrincham", "addressRegion": "Cheshire",
+                            "postalCode": "WA15 8NE", "addressCountry": "GB"},
+                "areaServed": {"@type": "Country", "name": "United Kingdom"},
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a)).strip()}}
+                for q, a in faqs
+            ],
+        },
+    ]
+    page(t["key"], t["title"], t["desc"], main, schema=schema, crumb=f"Loss assessors in {t['place']}")
 
 
 # ---------------------------------------------------------------- Manchester & Cheshire (head office)
@@ -2801,6 +2928,8 @@ if __name__ == "__main__":
     surrey()
     for t in TOWNS:
         town_page(t)
+    for t in REGIONS:
+        region_page(t)
     manchester()
     for s in SERVICE_PAGES:
         service_page(s)
