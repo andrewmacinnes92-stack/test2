@@ -537,11 +537,12 @@ def analytics_html():
     }});
     // Count taps on phone numbers and email addresses as enquiries (only once analytics is accepted).
     document.addEventListener('click', function (e) {{
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      // Cloudflare's email protection rewrites some mailto: links to /cdn-cgi/l/email-protection, so match both.
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
       if (!a || !loaded) return;
       var href = a.getAttribute('href');
       gtag('event', href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click', {{
-        link_url: href.replace(/\\?.*$/, ''),
+        link_url: href.indexOf('email-protection') !== -1 ? 'mailto:(protected)' : href.replace(/\\?.*$/, ''),
         transport_type: 'beacon'
       }});
     }});
@@ -1256,7 +1257,7 @@ ARTICLES = {
                      "How to stay safe, limit the damage and protect your claim after flood or escape of water."),
     "a-questions.html": ("advice/loss-adjuster-questions/", "help", "Questions your loss adjuster may ask",
                          "What a loss adjuster will ask you, why they ask it and how to answer."),
-    "a-vs.html": ("advice/loss-adjuster-vs-loss-assessor/", "scale", "Loss adjuster vs loss assessor",
+    "a-vs.html": ("advice/loss-adjuster-vs-loss-assessor/", "scale", "Loss assessor vs loss adjuster",
                   "Who they work for, what they do and why it pays to have your own representation."),
     "a-under.html": ("advice/underinsurance/", "pound", "Underinsurance explained",
                      "How being underinsured can reduce your settlement, and how to check your cover."),
@@ -1551,12 +1552,21 @@ def advice():
     # ------------------------------------------------------------------ adjuster vs assessor
     vs_faqs = [faq_lookup(q) for q in ["What is a loss assessor?", "What does a loss adjuster do?",
                                         "My insurer is sending a loss adjuster. Why do I need you?",
-                                        "When should I contact a loss assessor?"]]
+                                        "When should I contact a loss assessor?"]] + [
+        ("Is a loss assessor the same as a loss adjuster?",
+         "<p>No. A loss adjuster is appointed and paid by your insurer. A loss assessor is appointed by you, the policyholder, and works only for you.</p>"),
+        ("Who pays the loss adjuster?",
+         "<p>Your insurer. The loss adjuster is instructed by the insurer and reports back to it, which is why it pays to have your own expert on your side.</p>"),
+        ("Can I appoint a loss assessor after the loss adjuster has visited?",
+         "<p>Yes, you can appoint a loss assessor at any stage of your claim. The earlier the better, though: once the adjuster's report has gone to your insurer, it can be harder to challenge.</p>"),
+        ("Is a claims assessor the same as a loss assessor?",
+         "<p>Yes. Loss assessors are sometimes called claims assessors, public loss assessors or claims consultants. Whatever the name, they act for you, not your insurer.</p>"),
+    ]
     article_page(
-        "a-vs.html", "Loss Adjuster vs Loss Assessor: The Difference | Independent Claims Consultants",
-        "What's the difference between a loss adjuster and a loss assessor? Who they work for, what they do, who pays them and why it pays to appoint your own.",
-        "Loss adjuster <span>vs loss assessor</span>",
-        "They sound alike, but they work for different people. Here's the difference, and why it matters for your claim.",
+        "a-vs.html", "Loss Assessor vs Loss Adjuster: What's the Difference? | Independent Claims Consultants",
+        "Loss assessor vs loss adjuster: who each one works for, who pays them, what they do and why it pays to have a loss assessor on your side for your insurance claim.",
+        "Loss assessor <span>vs loss adjuster</span>",
+        "They sound alike, but they work for different sides. A loss adjuster is appointed by your insurer. A loss assessor is appointed by you. Here's why that matters for your claim.",
         f"""
 
     <section class="section">
@@ -1579,6 +1589,29 @@ def advice():
     </section>
 
     <section class="section section-soft">
+      <div class="container split top">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">At a glance</span>
+            <h2>Which one is on your side?</h2>
+            <p>The simplest way to remember it: the adjuster is your insurer's expert, the assessor is yours.</p>
+          </div>
+          {arrow_link("a-cost.html", "How loss assessor fees work")}
+        </div>
+        <ul class="checklist ticklist">
+{mistakes([
+    ("Who appoints them", "A loss adjuster is appointed by your insurer. A loss assessor is appointed by you."),
+    ("Who they work for", "The adjuster reports to the insurer. The assessor acts only for you, the policyholder."),
+    ("Who pays them", "The insurer pays the adjuster. A loss assessor is usually paid a percentage of your settlement, on a no win, no fee basis."),
+    ("What they do", "The adjuster investigates the claim for the insurer. The assessor prepares, presents and negotiates your claim for you."),
+    ("When to bring one in", "You can appoint a loss assessor at any stage, but ideally before the adjuster's report goes to your insurer."),
+    ("Other names", "Loss assessors are also called claims assessors, public loss assessors or claims consultants."),
+])}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container split top">
         <div>
           <div class="section-head">
@@ -1744,6 +1777,26 @@ def more_guides():
             <h3>{t}</h3>
             <p>{d}</p>
           </article>""" for t, d in g["reasons"])
+        timescales = ""
+        if g.get("timescales"):
+            ts_cards = "\n".join(f"""          <article class="card">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>""" for t, d in g["timescales"])
+            timescales = f"""
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">By type of claim</span>
+          <h2>{g["timescales_head"]}</h2>
+          <p>{g["timescales_intro"]}</p>
+        </div>
+        <div class="grid-3">
+{ts_cards}
+        </div>
+      </div>
+    </section>"""
         body = f"""
 
     <section class="section">
@@ -1766,7 +1819,7 @@ def more_guides():
           <p style="margin-top: 16px;"><a class="btn btn-primary" href="{TEL}">{svg("phone")} Call {PHONE}</a></p>
         </aside>
       </div>
-    </section>
+    </section>{timescales}
 
     <section class="section section-soft">
       <div class="container">
