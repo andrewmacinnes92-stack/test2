@@ -445,7 +445,7 @@ SERVICE_PAGES = [
              "<p>Many home insurance policies exclude fences, gates and hedges from storm cover. It's worth checking your policy wording, and we can do that for you.</p>"),
         ],
         "related": ["flood.html", "escape.html", "home-claims.html", "landlords.html"],
-        "advice": None,
+        "advice": ("r-storm.html", "Storm claim turned down? How to challenge it"),
     },
     # ------------------------------------------------------------------ theft
     {
@@ -555,7 +555,7 @@ SERVICE_PAGES = [
              "<p>Claims involving third-party trees can be more complex and may involve the tree owner or the local council. We help make sure the cause is dealt with and that the claim is handled correctly.</p>"),
         ],
         "related": ["home-claims.html", "escape.html", "storm.html", "landlords.html"],
-        "advice": None,
+        "advice": ("r-subs.html", "Subsidence claim rejected? Here's what to do"),
     },
     # ------------------------------------------------------------------ impact
     {
