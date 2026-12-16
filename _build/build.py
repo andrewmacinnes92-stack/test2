@@ -18,6 +18,7 @@ from services import SERVICE_PAGES, CARD, QUICK
 from guides import GUIDES
 from adjusters import ADJUSTER_GUIDES
 from sales_guides import SALES_GUIDES
+from growth import GROWTH_GUIDES, GROUPS, TRADE_GUIDES
 ADJUSTER_GUIDES = ADJUSTER_GUIDES + SALES_GUIDES
 from towns import TOWNS  # noqa: E402
 from regions import REGIONS, TEAM_LOCATIONS  # noqa: E402
@@ -1272,16 +1273,18 @@ ARTICLES = {
     "a-glossary.html": ("advice/insurance-claim-glossary/", "file", "Insurance claim glossary",
                         "Plain-English definitions of the terms you'll hear during a claim."),
 }
-for _g in ADJUSTER_GUIDES:
+for _g in ADJUSTER_GUIDES + GROWTH_GUIDES:
     ARTICLES[_g["key"]] = (_g["route"], _g["icon"], _g["card"][0], _g["card"][1])
+GROWTH_KEYS = {_g["key"] for _g in GROWTH_GUIDES}
 ROUTES.update({k: v[0] for k, v in ARTICLES.items()})
 
 PUBLISHED = "2026-10-08"
 
 
-def article_page(key, title, description, h1, lead, body, related, image=None, extra_schema=None):
+def article_page(key, title, description, h1, lead, body, related, image=None, extra_schema=None,
+                 pill="Advice centre", crumb_parent=("advice.html", "Advice centre")):
     route, icon, name, _ = ARTICLES[key]
-    main = page_hero("Advice centre", h1, lead, image=image)
+    main = page_hero(pill, h1, lead, image=image)
     main += body
     rel = "\n".join(
         f'          <a class="tile" href="{k}">{ic(ARTICLES[k][1])}<strong>{ARTICLES[k][2]}</strong><span>{ARTICLES[k][3]}</span></a>'
@@ -1316,7 +1319,7 @@ def article_page(key, title, description, h1, lead, body, related, image=None, e
         "publisher": {"@type": "Organization", "name": "Independent Claims Consultants",
                       "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
     }] + (extra_schema or [])
-    page(key, title, description, main, schema=schema, crumb=name, crumb_parent=("advice.html", "Advice centre"))
+    page(key, title, description, main, schema=schema, crumb=name, crumb_parent=crumb_parent)
 
 
 def mistakes(items):
@@ -1330,7 +1333,25 @@ def advice():
             <h3>{name}</h3>
             <p>{blurb}</p>
             {arrow_link(k, "Read the guide")}
-          </article>""" for k, (route, icon, name, blurb) in ARTICLES.items())
+          </article>""" for k, (route, icon, name, blurb) in ARTICLES.items() if k not in GROWTH_KEYS)
+    group_sections = ""
+    for gi, (group, head, intro) in enumerate(GROUPS):
+        tiles = "\n".join(
+            f'          <a class="tile" href="{g["key"]}">{ic(g["icon"])}<strong>{g["card"][0]}</strong><span>{g["card"][1]}</span></a>'
+            for g in GROWTH_GUIDES if g["group"] == group)
+        group_sections += f"""
+
+    <section class="section{' section-soft' if gi % 2 == 1 else ''}">
+      <div class="container">
+        <div class="section-head">
+          <h2>{head}</h2>
+          <p>{intro}</p>
+        </div>
+        <div class="grid-3">
+{tiles}
+        </div>
+      </div>
+    </section>"""
     claim_links = "\n".join(
         f'          <a class="tile" href="{k}">{ic(CARD[k][0])}<strong>{CARD[k][1]}</strong><span>{CARD[k][2]}</span></a>'
         for k in ["fire.html", "flood.html", "escape.html", "storm.html"])
@@ -1366,7 +1387,7 @@ def advice():
 {claim_links}
         </div>
       </div>
-    </section>
+    </section>{group_sections}
 {cta("Need help with your claim?", "Speak to an experienced loss assessor for free, no-obligation advice. No win, no fee.")}"""
     page("advice.html", "Insurance Claim Advice | Independent Claims Consultants",
          "Practical guides from our loss assessors: what to do after a fire or flood, answering your loss adjuster, underinsurance and a glossary of claim terms.",
@@ -1771,7 +1792,7 @@ def advice():
 
 
 def more_guides():
-    for g in GUIDES + ADJUSTER_GUIDES:
+    for g in GUIDES + ADJUSTER_GUIDES + GROWTH_GUIDES:
         prose = lambda paras: "\n".join(f"            <p>{p}</p>" for p in paras)
         reasons = "\n".join(f"""          <article class="card">
             <h3>{t}</h3>
@@ -1874,6 +1895,7 @@ def more_guides():
     </section>"""
         article_page(
             g["key"], g["title"], g["desc"], g["h1"], g["lead"], body, g["related"], image=g["image"],
+            pill=g.get("pill", "Advice centre"), crumb_parent=g.get("crumb_parent", ("advice.html", "Advice centre")),
             extra_schema=[{
                 "@context": "https://schema.org", "@type": "FAQPage",
                 "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer",
@@ -2161,6 +2183,25 @@ def service_page(s):
         </div>
       </div>
     </section>"""
+    trade_section = ""
+    if s["key"] == "commercial.html":
+        trade_tiles = "\n".join(
+            f'          <a class="tile" href="{g["key"]}">{ic(g["icon"])}<strong>{g["card"][0]}</strong><span>{g["card"][1]}</span></a>'
+            for g in TRADE_GUIDES)
+        trade_section = f"""
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">By type of business</span>
+          <h2>Claims for your kind of business</h2>
+          <p>Every business has its own risks. These guides explain how we help in your sector.</p>
+        </div>
+        <div class="grid-3">
+{trade_tiles}
+        </div>
+      </div>
+    </section>"""
     main += f"""
 
     <section class="section{'' if cases else ' section-soft'}">
@@ -2191,7 +2232,7 @@ def service_page(s):
 {related}
         </div>
       </div>
-    </section>
+    </section>{trade_section}
 {cta()}"""
 
     schema = [

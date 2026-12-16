@@ -54,7 +54,7 @@ REJECTED = {
         ("Can a loss assessor help after a claim has been rejected?",
          "<p>Yes. We regularly take on claims that have been rejected or reduced. We'll look at the decision and the evidence and give you an honest view of your chances before you commit to anything.</p>"),
     ],
-    "related": ["a-vs.html", "a-under.html", "a-questions.html"],
+    "related": ["r-eow.html", "r-storm.html", "r-wear.html"],
 }
 
 COST = {
@@ -124,8 +124,8 @@ COST = {
 
 ACCOMMODATION = {
     "key": "a-accommodation.html",
-    "title": "Alternative Accommodation After a Fire or Flood | ICC Loss Assessors",
-    "desc": "Can't live at home after a fire, flood or leak? What alternative accommodation your home insurance may cover, how it's arranged and how to protect your claim.",
+    "title": "Alternative Accommodation Insurance: Who Pays If Your Home Is Uninhabitable? | ICC Loss Assessors",
+    "desc": "Home uninhabitable after a fire, flood or leak? Who pays for a hotel, what alternative accommodation your buildings or contents insurance covers, and how to protect your claim.",
     "h1": "Alternative accommodation <span>after a fire or flood</span>",
     "lead": "If fire, flood or a major leak leaves your home unfit to live in, your policy may pay for somewhere else to stay. Here's how it usually works.",
     "image": ("landlord-flats", "A row of terraced houses on a London street"),
@@ -167,6 +167,14 @@ ACCOMMODATION = {
     "faqs": [
         ("Will my home insurance pay for a hotel?",
          "<p>If your home can't be lived in after an insured event, most policies will pay for reasonable alternative accommodation, which can include a hotel for the first few nights. There's usually a limit, so check your policy.</p>"),
+        ("Who pays for a hotel if my home is uninhabitable?",
+         "<p>Usually your own home insurer, under the alternative accommodation cover in your buildings or contents policy. If you rent, it's normally your contents insurance rather than your landlord's buildings insurance. If someone else caused the damage, your insurer may recover the cost from them later.</p>"),
+        ("What counts as uninhabitable for insurance?",
+         "<p>There's no single definition, but a home is usually treated as uninhabitable if it isn't safe or reasonable to live in: for example no working kitchen or bathroom, no heating or electricity, serious damp or drying equipment running, or structural damage. If you're unsure, ask your insurer and keep a record of the conditions.</p>"),
+        ("Does contents insurance cover alternative accommodation?",
+         "<p>Often, yes. Many contents policies include it, which matters especially for tenants. Some policies put the cover under buildings, contents or both, so check your schedule and wording for the limit.</p>"),
+        ("Does listed building insurance include alternative accommodation?",
+         "<p>Specialist listed building policies usually include it. Repairs to listed buildings can take much longer because of specialist materials and consents, so check the limit is high enough to cover a long stay away from home.</p>"),
         ("How long will alternative accommodation be paid for?",
          "<p>Usually for as long as it reasonably takes to make your home habitable again, up to the policy limit. After a major fire or flood, that can be several months.</p>"),
         ("Do I have to use the accommodation my insurer suggests?",
