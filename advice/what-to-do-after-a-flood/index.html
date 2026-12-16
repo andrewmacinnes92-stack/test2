@@ -32,7 +32,7 @@
   "url": "https://independentclaimsconsultants.com/advice/what-to-do-after-a-flood/",
   "image": "https://independentclaimsconsultants.com/assets/img/og-image.jpg",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-16",
   "author": {
     "@type": "Organization",
     "name": "Independent Claims Consultants",
@@ -1758,11 +1758,12 @@
     });
     // Count taps on phone numbers and email addresses as enquiries (only once analytics is accepted).
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      // Cloudflare's email protection rewrites some mailto: links to /cdn-cgi/l/email-protection, so match both.
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
       if (!a || !loaded) return;
       var href = a.getAttribute('href');
       gtag('event', href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click', {
-        link_url: href.replace(/\?.*$/, ''),
+        link_url: href.indexOf('email-protection') !== -1 ? 'mailto:(protected)' : href.replace(/\?.*$/, ''),
         transport_type: 'beacon'
       });
     });

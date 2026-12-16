@@ -32,7 +32,7 @@
   "url": "https://independentclaimsconsultants.com/advice/underinsurance/",
   "image": "https://independentclaimsconsultants.com/assets/img/homes-terrace-1100.webp",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-16",
   "author": {
     "@type": "Organization",
     "name": "Independent Claims Consultants",
@@ -1506,7 +1506,7 @@
           <a class="link-arrow" href="../../advice/">All guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
         <div class="grid-3">
-          <a class="tile" href="../../advice/loss-adjuster-vs-loss-assessor/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><strong>Loss adjuster vs loss assessor</strong><span>Who they work for, what they do and why it pays to have your own representation.</span></a>
+          <a class="tile" href="../../advice/loss-adjuster-vs-loss-assessor/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><strong>Loss assessor vs loss adjuster</strong><span>Who they work for, what they do and why it pays to have your own representation.</span></a>
           <a class="tile" href="../../advice/loss-adjuster-questions/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><strong>Questions your loss adjuster may ask</strong><span>What a loss adjuster will ask you, why they ask it and how to answer.</span></a>
           <a class="tile" href="../../advice/insurance-claim-glossary/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><strong>Insurance claim glossary</strong><span>Plain-English definitions of the terms you'll hear during a claim.</span></a>
         </div>
@@ -1864,11 +1864,12 @@
     });
     // Count taps on phone numbers and email addresses as enquiries (only once analytics is accepted).
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      // Cloudflare's email protection rewrites some mailto: links to /cdn-cgi/l/email-protection, so match both.
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
       if (!a || !loaded) return;
       var href = a.getAttribute('href');
       gtag('event', href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click', {
-        link_url: href.replace(/\?.*$/, ''),
+        link_url: href.indexOf('email-protection') !== -1 ? 'mailto:(protected)' : href.replace(/\?.*$/, ''),
         transport_type: 'beacon'
       });
     });

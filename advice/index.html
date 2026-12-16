@@ -1344,7 +1344,7 @@
           </article>
           <article class="card">
             <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
-            <h3>Loss adjuster vs loss assessor</h3>
+            <h3>Loss assessor vs loss adjuster</h3>
             <p>Who they work for, what they do and why it pays to have your own representation.</p>
             <a class="link-arrow" href="../advice/loss-adjuster-vs-loss-assessor/">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
           </article>
@@ -1799,11 +1799,12 @@
     });
     // Count taps on phone numbers and email addresses as enquiries (only once analytics is accepted).
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      // Cloudflare's email protection rewrites some mailto: links to /cdn-cgi/l/email-protection, so match both.
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
       if (!a || !loaded) return;
       var href = a.getAttribute('href');
       gtag('event', href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click', {
-        link_url: href.replace(/\?.*$/, ''),
+        link_url: href.indexOf('email-protection') !== -1 ? 'mailto:(protected)' : href.replace(/\?.*$/, ''),
         transport_type: 'beacon'
       });
     });
